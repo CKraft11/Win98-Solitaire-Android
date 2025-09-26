@@ -23,7 +23,7 @@ function bootstrap() {
     onShowDeckDialog: () => openCardBackPicker(),
     onShowOptionsDialog: () => openSettingsWindow(),
     onShowStats: () => openSettingsWindow("stats"),
-    onShowAbout: () => window.open("https://github.com/1j01/98/tree/master/programs/js-solitaire"),
+    onShowAbout: () => window.open("https://github.com/CKraft11/Win98-Solitaire-Mobile"),
   });
 
   document.addEventListener("solitaire:cardBackChange", (event) => {

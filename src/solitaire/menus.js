@@ -27,7 +27,7 @@ export function initMenuBar(options = {}) {
     onShowStats = noop,
     onExit = noop,
     onShowAbout = () => window.open(
-      "https://github.com/1j01/98/tree/master/programs/js-solitaire"
+      "https://github.com/CKraft11/Win98-Solitaire-Mobile"
     ),
     mount = document.body,
   } = options;

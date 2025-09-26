@@ -38,7 +38,7 @@ A ready-to-build Android project lives in `android/`. After syncing, open it wit
 
 ## Credits
 
-- **Original mechanics, sprites, and animations** – lifted from [1j01/98](https://github.com/1j01/98/tree/master/programs/js-solitaire). Huge thanks to Isaac Sukin and contributors for the open-source Windows 98 recreation.
+- **Original mechanics, sprites, and animations** – lifted from [1j01/98](https://github.com/1j01/98/tree/master/programs/js-solitaire). Huge thanks to [Radovan Janjic](https://github.com/rjanjic), [Isaiah Odhner](https://github.com/1j01/) and contributors for the open-source Solitaire/Windows 98 recreation.
 - **Win98 UI styling** – based on the 98.js assets (`os-gui` CSS/JS) that recreate the classic Windows interface.
 
 Additional changes in this repository include mobile-focused layout adjustments, touch optimised controls, Android build tooling, modern audio handling, and enhanced statistics/settings tailored for handheld play.

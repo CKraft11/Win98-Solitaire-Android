@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Win98Solitaire</string>
+    <string name="title_activity_main">Win98Solitaire</string>
+    <string name="package_name">com.cadenkraft.win98solitaire</string>
+    <string name="custom_url_scheme">com.cadenkraft.win98solitaire</string>
+</resources>

@@ -1,0 +1,246 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  background-color: #808080;
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", system-ui, sans-serif;
+  --card-back-index: 1;
+  --card-back-row: 4;
+}
+
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: clamp(8px, 2vw, 16px);
+  box-sizing: border-box;
+}
+
+.solitaire {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: min(960px, 100%);
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  --layout-padding: clamp(8px, 2vw, 18px);
+  padding: var(--layout-padding);
+  gap: clamp(8px, 2vw, 14px);
+  background-color: #017201;
+  position: relative;
+  overflow: hidden; /* important for win effect */
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  image-rendering: pixelated;
+
+  --card-width: clamp(40px, calc((100vw - var(--layout-padding) * 2) / 8), 96px);
+  --card-height: calc(var(--card-width) * 1.352112676);
+  --column-gap: clamp(4px, var(--card-width) * 0.12, 16px);
+  --pile-offset-horizontal-small: calc(var(--card-width) * 0.2);
+  --pile-offset-horizontal-large: calc(var(--card-width) * 0.4);
+  --pile-offset-top-small: calc(var(--card-height) * 0.0104167);
+  --pile-offset-top-large: calc(var(--card-height) * 0.0208333);
+  --stack-spacing-front: calc(var(--card-height) * 0.2);
+  --stack-spacing-back: calc(var(--card-height) * 0.03125);
+}
+
+.size-limit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  width: min(860px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  gap: clamp(8px, 2vw, 14px);
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border: 2px solid #ffffff;
+  border-right-color: #7f7f7f;
+  border-bottom-color: #7f7f7f;
+  background-color: #c0c0c0;
+  font-size: 14px;
+}
+
+.status-bar__item {
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", system-ui, sans-serif;
+}
+
+.status-bar__score {
+  text-align: left;
+}
+
+.status-bar__timer {
+  margin-left: auto;
+  text-align: right;
+}
+
+.upper,
+.board-deck {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--column-gap);
+  flex-wrap: nowrap;
+}
+
+.upper {
+  min-height: var(--card-height);
+}
+
+.upper__spacer {
+  width: var(--card-width);
+  height: var(--card-height);
+  flex: 0 0 auto;
+}
+
+.board-deck {
+  flex: 1;
+  min-height: 0;
+}
+
+.board-deck > *,
+.upper > * {
+  flex: 0 0 auto;
+}
+
+.card,
+.deck__pile,
+.seven,
+.aces {
+  background-image: url("./spritesheet.png");
+  background-size: calc(var(--card-width) * 13) calc(var(--card-height) * 6);
+  background-repeat: no-repeat;
+}
+
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: absolute;
+  left: 0;
+  top: 0;
+  user-select: none;
+  --card-col: 0;
+  --card-row: 0;
+  background-position: calc(var(--card-width) * -1 * var(--card-col))
+    calc(var(--card-height) * -1 * var(--card-row));
+  transition: transform 0.12s ease;
+}
+
+.card--back {
+  --card-col: var(--card-back-index);
+  --card-row: var(--card-back-row);
+}
+
+.card--front {
+  cursor: pointer;
+  --card-col: var(--face-col, 0);
+  --card-row: var(--face-row, 0);
+}
+
+.card--moving {
+  position: fixed;
+  z-index: 1;
+  transition: none !important;
+}
+
+.deck__pile,
+.deck__deal,
+.seven,
+.aces {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: relative;
+}
+
+.deck__pile {
+  flex-shrink: 0;
+  cursor: pointer;
+  --card-col: var(--card-back-index);
+  --card-row: var(--card-back-row);
+  background-position: calc(var(--card-width) * -1 * var(--card-col))
+    calc(var(--card-height) * -1 * var(--card-row));
+}
+
+.deck__pile .card + .card {
+  margin-top: 1px;
+  margin-left: 2px;
+}
+
+.deck__pile .card + .card + .card {
+  margin-top: 2px;
+  margin-left: 4px;
+}
+
+.deck__deal .card:last-child:not(:first-child) {
+  left: 28px;
+  top: 2px;
+}
+
+.deck__deal .card:nth-last-child(2):not(:first-child) {
+  left: 14px;
+  top: 1px;
+}
+
+.deck__deal .card:first-child + .card:last-child {
+  left: 14px;
+  top: 1px;
+}
+
+.deck__deal.draw-one .card {
+  left: 28px;
+  top: 2px;
+}
+
+.deck__deal.draw-one .card:not(:last-child) {
+  display: none;
+}
+
+.board-deck .card--front > .card--front {
+  top: var(--stack-spacing-front);
+}
+
+.board-deck .card--back > .card--front,
+.board-deck .card--back > .card--back {
+  top: var(--stack-spacing-back);
+}
+
+.seven,
+.aces {
+  background-position: calc(var(--card-width) * 0) calc(var(--card-height) * -4);
+}
+
+.finish-dest {
+  box-shadow: 0 0 0 1px #03ffff;
+  border-radius: 4px;
+}
+
+.finish-dest-active {
+  box-shadow: 0 0 0 2px #ffff00;
+}
+
+@media (orientation: portrait) {
+  .solitaire {
+    max-width: 100%;
+    --card-width: clamp(36px, calc((100vw - var(--layout-padding) * 2) / 8), 84px);
+  }
+}

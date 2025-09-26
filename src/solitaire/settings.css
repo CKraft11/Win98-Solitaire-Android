@@ -1,0 +1,212 @@
+.solitaire-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  color: #000;
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", system-ui, sans-serif;
+  background-color: #c0c0c0;
+}
+
+.settings-tab-bar {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #7f7f7f;
+}
+
+.settings-tab-button {
+  min-width: 96px;
+  padding: 4px 8px;
+  border: 2px solid #dfdfdf;
+  border-right-color: #7f7f7f;
+  border-bottom-color: #7f7f7f;
+  background: linear-gradient(180deg, #ffffff 0%, #dfdfdf 100%);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-tab-button:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 100%);
+}
+
+.settings-tab-button.active {
+  border: 2px solid #000;
+  border-top-color: #ffffff;
+  border-left-color: #ffffff;
+  background: linear-gradient(180deg, #dfdfdf 0%, #bfbfbf 100%);
+}
+
+.settings-pane {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #e3e3e3;
+  border: 2px solid #ffffff;
+  border-right-color: #7f7f7f;
+  border-bottom-color: #7f7f7f;
+  padding: 8px;
+}
+
+.settings-section h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.card-back-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  justify-items: center;
+}
+
+.card-back-option {
+  position: relative;
+  --preview-card-width: 71px;
+  --preview-card-height: 96px;
+  width: var(--preview-card-width);
+  height: var(--preview-card-height);
+  border: 2px solid #ffffff;
+  border-right-color: #7f7f7f;
+  border-bottom-color: #7f7f7f;
+  background-color: #017201;
+  background-repeat: no-repeat;
+  background-size: calc(var(--preview-card-width) * 13)
+    calc(var(--preview-card-height) * 6);
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+
+.card-back-option.selected {
+  border: 2px solid #000080;
+  box-shadow: 0 0 0 2px #ffffff inset;
+}
+
+.stats-pane {
+  gap: 12px;
+}
+
+.stats-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #b4b4b4;
+  text-align: left;
+}
+
+.stats-reset-button {
+  align-self: flex-start;
+  padding: 4px 12px;
+  font: inherit;
+  border: 2px solid #dfdfdf;
+  border-right-color: #7f7f7f;
+  border-bottom-color: #7f7f7f;
+  background: linear-gradient(180deg, #ffffff 0%, #dfdfdf 100%);
+  cursor: pointer;
+}
+
+.stats-reset-button:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 100%);
+}
+
+.win98-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.win98-option-title {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.win98-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 2px;
+}
+
+.win98-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.win98-checkbox,
+.win98-radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+}
+
+.win98-checkbox__input,
+.win98-radio__input {
+  appearance: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #000;
+  box-shadow: inset -1px -1px 0 #7f7f7f, inset 1px 1px 0 #ffffff;
+  background-color: #c0c0c0;
+  position: relative;
+}
+
+.win98-checkbox__input:active,
+.win98-radio__input:active {
+  box-shadow: inset 1px 1px 0 #7f7f7f, inset -1px -1px 0 #ffffff;
+}
+
+.win98-checkbox__input:checked::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #000;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.win98-radio__input {
+  border-radius: 50%;
+}
+
+.win98-radio__input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #000;
+}
+
+.win98-checkbox__label,
+.win98-radio__label {
+  font-size: 14px;
+}
